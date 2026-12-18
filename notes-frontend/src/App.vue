@@ -7,6 +7,7 @@ const notes = ref([])
 const folders = ref(['General', 'Work', 'Study'])
 const isLoading = ref(false)
 const errorMessage = ref('')
+const showUnsavedModal = ref(false)
 
 // Views and Search
 const activeView = ref('all')
@@ -486,7 +487,15 @@ const resetEditor = () => {
 
 const closeEditor = () => {
   const dirty = JSON.stringify(buildPayload()) !== savedSnapshot
-  if (dirty && !window.confirm('You have unsaved changes. Close anyway?')) return
+  if (dirty) {
+    showUnsavedModal.value = true
+    return
+  }
+  resetEditor()
+}
+
+const confirmCloseEditor = () => {
+  showUnsavedModal.value = false
   resetEditor()
 }
 
@@ -982,7 +991,31 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </Transition>
+    
+    <div
+    v-if="showUnsavedModal"
+    class="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm"
+  >
+    <div class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
+      <h3 class="text-lg font-semibold text-gray-900">Unsaved changes</h3>
+      <p class="mt-2 text-sm text-gray-600">You have unsaved changes. Close anyway?</p>
+      <div class="mt-5 flex justify-end gap-3">
+        <button
+          @click="showUnsavedModal = false"
+          class="rounded-xl bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200"
+        >
+          Keep editing
+        </button>
+        <button
+          @click="confirmCloseEditor"
+          class="rounded-xl bg-purple-600 px-4 py-2 text-sm font-medium text-white hover:bg-purple-700"
+        >
+          Close anyway
+        </button>
+      </div>
+    </div>
   </div>
+</div>
 </template>
 
 <style scoped>
