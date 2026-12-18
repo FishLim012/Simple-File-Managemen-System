@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 
-const API_URL = 'http://localhost:8080/api/notes'
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080/api/notes'
 
 const notes = ref([])
 const folders = ref(['General', 'Work', 'Study'])
