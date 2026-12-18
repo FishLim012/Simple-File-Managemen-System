@@ -31,3 +31,10 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Frontend ###
+notes-frontend/node_modules/
+notes-frontend/dist/
+
+### Local H2 Database ###
+data/
