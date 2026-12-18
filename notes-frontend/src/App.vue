@@ -662,14 +662,14 @@ const toggleFavorite = async (note) => {
 const confirmDelete = (note) => { deletingNote.value = note }
 
 const deleteNote = async () => {
-  if (!deletingNote.value) return
+  const deletedId = deletingNote.value?.id
+  if (!deletedId) return
+  deletingNote.value = null
   try {
-    const res = await fetch(`${API_URL}/${deletingNote.value.id}`, { method: 'DELETE' })
+    const res = await fetch(`${API_URL}/${deletedId}`, { method: 'DELETE' })
     if (!res.ok) throw new Error('Failed to delete note')
-    const deletedId = deletingNote.value.id
     notes.value = notes.value.filter(n => n.id !== deletedId)
     if (selectedNote.value?.id === deletedId) resetEditor()
-    deletingNote.value = null
   } catch (error) {
     alert('Error deleting note: ' + error.message)
   }
